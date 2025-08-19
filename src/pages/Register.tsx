@@ -7,9 +7,10 @@ import { Navigation } from "@/components/ui/navigation";
 import { Heart, UserPlus } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
+import useSignUp from "../hooks/useSignUp";
 
-export default function Register() {
-  const [formData, setFormData] = useState({
+const SignUpPage = () => {
+  const [signupData, setSignupData] = useState({
     name: "",
     email: "",
     phone: "",
@@ -19,10 +20,11 @@ export default function Register() {
   
   const { toast } = useToast();
   const navigate = useNavigate();
+  const { isPending, error, signupMutation } = useSignUp();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setSignupData(prev => ({
       ...prev,
       [name]: value
     }));
@@ -32,7 +34,7 @@ export default function Register() {
     e.preventDefault();
     
     // Validate required fields
-    if (!formData.name || !formData.email || !formData.phone || !formData.cep || !formData.cpf) {
+    if (!signupData.name || !signupData.email || !signupData.phone || !signupData.cep || !signupData.cpf) {
       toast({
         title: "Erro no cadastro",
         description: "Por favor, preencha todos os campos obrigatórios.",
@@ -42,8 +44,8 @@ export default function Register() {
     }
 
     // Simulate registration (will need Supabase for real implementation)
-    localStorage.setItem('userRegistered', 'true');
-    localStorage.setItem('userData', JSON.stringify(formData));
+    //localStorage.setItem('userRegistered', 'true');
+    //localStorage.setItem('userData', JSON.stringify(formData));
     
     toast({
       title: "Cadastro realizado com sucesso!",
@@ -85,7 +87,7 @@ export default function Register() {
                       name="name"
                       type="text"
                       placeholder="Seu nome completo"
-                      value={formData.name}
+                      value={signupData.name}
                       onChange={handleInputChange}
                       required
                     />
@@ -98,7 +100,7 @@ export default function Register() {
                       name="email"
                       type="email"
                       placeholder="seu@email.com"
-                      value={formData.email}
+                      value={signupData.email}
                       onChange={handleInputChange}
                       required
                     />
@@ -113,7 +115,7 @@ export default function Register() {
                       name="phone"
                       type="tel"
                       placeholder="(11) 99999-9999"
-                      value={formData.phone}
+                      value={signupData.phone}
                       onChange={handleInputChange}
                       required
                     />
@@ -126,7 +128,7 @@ export default function Register() {
                       name="cep"
                       type="text"
                       placeholder="00000-000"
-                      value={formData.cep}
+                      value={signupData.cep}
                       onChange={handleInputChange}
                       required
                     />
@@ -140,7 +142,7 @@ export default function Register() {
                     name="cpf"
                     type="text"
                     placeholder="000.000.000-00"
-                    value={formData.cpf}
+                    value={signupData.cpf}
                     onChange={handleInputChange}
                     required
                   />
@@ -161,3 +163,4 @@ export default function Register() {
     </div>
   );
 }
+export default SignUpPage;
